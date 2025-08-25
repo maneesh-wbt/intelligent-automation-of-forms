@@ -1,0 +1,119 @@
+form_id: texas_lhl234_01_07
+version: "1.0"
+metadata:
+  description: "Texas Standardized Credentialing Application LHL234 mapping (subset). Coordinates are relative and may need calibration."
+fields:
+- target: "FIRST NAME"
+  json_path: "provider_personal_info.data.first_name"
+  required: true
+  page: 1
+  rect: [0.33, 0.12, 9.5]
+  note: "Section I - Individual Information"
+- target: "LAST NAME"
+  json_path: "provider_personal_info.data.last_name"
+  required: true
+  page: 1
+  rect: [0.12, 0.12, 9.5]
+- target: "MIDDLE"
+  json_path: "provider_personal_info.data.middle_name"
+  required: false
+  page: 1
+  rect: [0.49, 0.12, 9.5]
+- target: "HOME ADDRESS LINE 1"
+  json_path: "provider_personal_info.data.home_street_address_1"
+  required: true
+  page: 1
+  rect: [0.12, 0.18, 9.5]
+- target: "HOME ADDRESS LINE 2"
+  json_path: "provider_personal_info.data.home_street_address_2"
+  required: false
+  page: 1
+  rect: [0.12, 0.20, 9.5]  
+- target: "HOME CITY"
+  json_path: "provider_personal_info.data.home_city"
+  required: true
+  page: 1
+  rect: [0.12, 0.22, 9.5]
+- target: "HOME STATE"
+  json_path: "provider_personal_info.data.home_state"
+  required: true
+  page: 1
+  transform: "upper"
+  rect: [0.36, 0.22, 9.5]  
+- target: "HOME ZIP"
+  json_path: "provider_personal_info.data.home_zip_code"
+  required: true
+  page: 1
+  rect: [0.44, 0.22, 9.5]
+- target: "EMAIL"
+  json_path: "provider_personal_info.data.primary_email_address"
+  required: false
+  page: 1
+  rect: [0.60, 0.18, 9.5] 
+- target: "DATE OF BIRTH"
+  json_path: "provider_personal_info.data.birth_date"
+  transform: "date:%m/%d/%Y"
+  required: true
+  page: 1
+  rect: [0.60, 0.12, 9.5]
+- target: "PLACE OF BIRTH CITY"
+  json_path: "provider_personal_info.data.birth_city"
+  required: false
+  page: 1
+  rect: [0.60, 0.15, 9.5]   
+- target: "PLACE OF BIRTH STATE"
+  json_path: "provider_personal_info.data.birth_state"
+  required: false
+  page: 1
+  rect: [0.80, 0.15, 9.5]
+- target: "NPI"
+  json_path: "provider_personal_info.data.individual_npi"
+  required: true
+  page: 2
+  rect: [0.12, 0.12, 9.5]  
+- target: "CAQH"
+  json_path: "provider_personal_info.data.caqh_id"
+  required: false
+  page: 2
+  rect: [0.28, 0.12, 9.5]
+- target: "PRIMARY SPECIALTY"
+  json_path: "provider_certifications.data.results.0.speciality"
+  required: true
+  page: 2
+  rect: [0.12, 0.18, 9.5]  
+- target: "BOARD (PRIMARY)"
+  json_path: "provider_certifications.data.results.0.certifying_board_name"
+  required: false
+  page: 2
+  rect: [0.12, 0.20, 9.5]
+- target: "LICENSE 1 STATE"
+  json_path: "provider_licenses.data.results.0.state"
+  required: true
+  page: 2
+  rect: [0.12, 0.28, 9.5]  
+- target: "LICENSE 1 NUMBER"
+  json_path: "provider_licenses.data.results.0.number"
+  required: true
+  page: 2
+  rect: [0.20, 0.28, 9.5]
+- target: "LICENSE 1 EXP"
+  json_path: "provider_licenses.data.results.0.expiration_date"
+  transform: "date:%m/%d/%Y"
+  required: false
+  page: 2
+  rect: [0.35, 0.28, 9.5]  
+- target: "CURRENT EMPLOYER"
+  json_path: "provider_employments.data.results.0.employer_name"
+  required: false
+  page: 3
+  rect: [0.12, 0.12, 9.5]
+- target: "MALPRACTICE CURRENT CARRIER"
+  json_path: "provider_liability_insurances.data.results.0.name"
+  required: false
+  page: 4
+  rect: [0.12, 0.12, 9.5]
+- target: "MALPRACTICE POLICY"
+  json_path: "provider_liability_insurances.data.results.0.policy_number"
+  required: false
+  page: 4
+  rect: [0.12, 0.14, 9.5]  
